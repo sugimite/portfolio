@@ -1,11 +1,10 @@
-/** @type {import("next").NextConfig} */
+/** @type {import('next').NextConfig} */
+const isProd = process.env.VERCEL_ENV === "production"
+
 const nextConfig = {
-  output: "export",  // 静的HTMLを生成
-  images: {
-    unoptimized: true, // 画像最適化を無効化
-  },
-  basePath: "/portfolio", // 例: /portfolio
-  assetPrefix: "/portfolio/",
+  basePath: isProd ? '/portfolio' : '',      // 本番だけリポジトリ名を追加
+  assetPrefix: isProd ? '/portfolio/' : '',  // 本番だけプレフィックス
+  reactStrictMode: true,
 }
 
 module.exports = nextConfig

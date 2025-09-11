@@ -4,7 +4,7 @@ export const projects = [
     title: "ポートフォリオサイト",
     description: "Next.js & TailwindCSSで作成したポートフォリオサイト。",
     github: "https://github.com/sugimite/portfolio",
-    detail: "現在ご覧いただいているポートフォリオサイトです。トップページ・About・Skills・Projects・Contactの各セクションを作成しています。",
+    detail: "現在ご覧いただいているポートフォリオサイトです。トップページ・About・Skills・Projects・Contactの各セクションを作成しています。Contactでは、AmazonSESを利用。",
     image: "/portfolio.png",
     screenshots: [
       "/portfolio1.png",

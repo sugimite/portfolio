@@ -41,8 +41,8 @@ export default function AboutMe() {
           <Image 
             src="/prof.jpg" 
             alt="Sugioka Nariaki" 
-            layout="fill" 
-            objectFit="cover" 
+            fill
+            style={{ objectFit: "cover" }}
           />
         </div>
 
