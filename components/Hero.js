@@ -48,8 +48,8 @@ export default function Hero() {
           <Image
             src="/prof.jpg" // public フォルダに profile.jpg を置いてください
             alt="Sugioka Nariaki"
-            layout="fill"
-            objectFit="cover"
+            fill
+            style={{ objectFit: "cover" }}
             priority
           />
         </div>
