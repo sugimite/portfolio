@@ -17,14 +17,14 @@ export default async function handler(req, res) {
   });
 
   const params = {
-    Destination: { ToAddresses: [process.env.CONTACT_EMAIL] },
+    Destination: { ToAddresses: [process.env.SES_TO] },
     Message: {
       Body: {
         Text: { Data: `Name: ${name}\nEmail: ${email}\nMessage: ${message}` },
       },
       Subject: { Data: "お問い合わせフォームからのメッセージ" },
     },
-    Source: process.env.CONTACT_EMAIL,
+    Source: process.env.SES_FROM,
   };
 
   try {

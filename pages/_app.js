@@ -1,11 +1,10 @@
-// pages/_app.js
-import '../styles/globals.css'  // TailwindCSS が読み込まれている前提
+import "../styles/globals.css"
 
 function MyApp({ Component, pageProps }) {
   return (
     <>
       {/* ナビゲーションバー */}
-      <nav className="bg-gray-800 text-white p-4">
+      <nav className="fixed top-0 left-0 w-full bg-gray-800 text-white p-4 shadow-md z-50">
         <ul className="flex space-x-6">
           <li>
             <a href="/" className="hover:underline">
@@ -30,11 +29,12 @@ function MyApp({ Component, pageProps }) {
         </ul>
       </nav>
 
-      {/* 各ページのコンテンツ */}
-      <Component {...pageProps} />
+      {/* 各ページのコンテンツに余白を追加 */}
+      <main className="pt-16">
+        <Component {...pageProps} />
+      </main>
     </>
   )
 }
 
 export default MyApp
-

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative bg-gradient-to-br from-blue-900 via-purple-800 to-pink-700 py-20 px-6 md:px-20 flex flex-col md:flex-row items-center">
+    <section className="relative bg-gradient-to-br from-blue-700 via-purple-600 to-pink-400 py-20 px-6 md:px-20 flex flex-col md:flex-row items-center">
       {/* 左側テキスト */}
       <motion.div
         initial={{ opacity: 0, x: -50 }}
