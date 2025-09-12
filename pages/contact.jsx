@@ -12,14 +12,27 @@ export default function Contact() {
     e.preventDefault();
     setStatus('送信中...');
 
-    const res = await fetch('/api/sendEmail', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    });
+    try {
+      const res = await fetch('/api/sendEmail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
 
-    const data = await res.json();
-    setStatus(data.message);
+      if (!res.ok) {
+        const text = await res.text(); // エラー時のレスポンスを確認
+        console.error("Error response:", res.status, text);
+        setStatus("送信に失敗しました");
+        return;
+      }
+
+      const data = await res.json();
+      setStatus(data.message);
+      setForm({ name: '', email: '', message: '' });
+    } catch (err) {
+      console.error("Fetch error:", err);
+      setStatus("送信に失敗しました");
+    }
   };
 
   return (
@@ -33,6 +46,7 @@ export default function Contact() {
           value={form.name}
           onChange={handleChange}
           className="w-full border p-2 rounded"
+          required
         />
         <input
           type="email"
@@ -41,6 +55,7 @@ export default function Contact() {
           value={form.email}
           onChange={handleChange}
           className="w-full border p-2 rounded"
+          required
         />
         <textarea
           name="message"
@@ -48,6 +63,7 @@ export default function Contact() {
           value={form.message}
           onChange={handleChange}
           className="w-full border p-2 rounded h-32"
+          required
         />
         <button
           type="submit"

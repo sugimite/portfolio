@@ -13,18 +13,16 @@ export default async function handler(req, res) {
 
   try {
     const client = new SESClient({
-      region: process.env.AWS_REGION,
+      region: process.env.AWS_REGION?.trim(),
       credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID?.trim(),
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY?.trim(),
       },
     });
 
     const params = {
-      Source: process.env.CONTACT_FORM_FROM,
-      Destination: {
-        ToAddresses: [process.env.CONTACT_FORM_TO],
-      },
+      Source: process.env.SES_FROM?.trim(),
+      Destination: { ToAddresses: [process.env.SES_TO?.trim()] },
       Message: {
         Subject: { Data: `お問い合わせ from ${name}` },
         Body: {
@@ -33,10 +31,15 @@ export default async function handler(req, res) {
       },
     };
 
+    console.log("Sending email with params:", params);
+
     await client.send(new SendEmailCommand(params));
+
+    console.log("Email sent successfully");
     res.status(200).json({ message: "メール送信に成功しました！" });
   } catch (error) {
     console.error("SES error:", error);
     res.status(500).json({ message: "メール送信に失敗しました。" });
   }
 }
+
