@@ -1,4 +1,3 @@
-// pages/api/sendEmail.js
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 
 export default async function handler(req, res) {

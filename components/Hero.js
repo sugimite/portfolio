@@ -1,4 +1,3 @@
-// components/Hero.js
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -16,7 +15,7 @@ export default function Hero() {
           I'm<br />
           <span className="text-white">Sugioka Nariaki</span> 
         </h1>
-        <p className="mt-6 text-lg text-gray-700">
+        <p className="mt-6 text-lg text-white">
           Web Developer / Software Engineer <br /> 
           ruby on railsによるアプリケーション開発をしています。 
         </p>
