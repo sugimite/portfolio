@@ -11,21 +11,21 @@ export default function Home() {
       <Hero />
 
       <main className="p-6">
-        {/* About Me セクションをコンポーネント化 */}
-        <AboutMe />
+        <div className="max-w-4xl mx-auto space-y-12">
+          <AboutMe />
 
-        <Skills />
+          <Skills />
 
         {/* プロジェクトカード一覧 */}
-        <section id="projects" className="mt-12">
-          <h2 className="text-2xl font-semibold mb-6">Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* プロジェクトカードをmapで表示 */}
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </section>
+          <section id="projects" className="mt-12">
+            <h2 className="text-2xl font-semibold mb-6">Projects</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   );

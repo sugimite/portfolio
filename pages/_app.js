@@ -30,7 +30,7 @@ function MyApp({ Component, pageProps }) {
       </nav>
 
       {/* 各ページのコンテンツに余白を追加 */}
-      <main className="pt-16">
+      <main className="pt-14">
         <Component {...pageProps} />
       </main>
     </>
