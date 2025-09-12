@@ -1,5 +1,6 @@
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
-
+  console.log("sendEmail function called")
+  console.log("Request body:", req.body)
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
@@ -15,6 +16,9 @@ export default async function handler(req, res) {
     },
   });
 
+  console.log("AWS SES client initialized");
+  console.log("Using region:", process.env.AWS_REGION);
+
   const params = {
     Destination: { ToAddresses: [process.env.SES_TO] },
     Message: {
@@ -27,7 +31,9 @@ export default async function handler(req, res) {
   };
 
   try {
+    console.log("Sending email with params:", params);
     await client.send(new SendEmailCommand(params));
+    console.log("Email sent successfully");
     res.status(200).json({ message: "メール送信成功" });
   } catch (error) {
     console.error(error);
